@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* Paleta medida na logo (ver CLAUDE.md). Fundo do site: sempre branco. */
+@theme {
+  --color-tinta: #020a1b;
+  --color-navy: #051d4a;
+  --color-azul: #015dc0;
+  --color-azul-escuro: #014ca8;
+  --color-azul-claro: #59a8f7;
+  --color-vermelho: #c5010a;
+  --color-texto: #33425a;
+  --color-suave: #55657c;
+  --color-linha: #dce4ee;
+  --color-gelo: #eef5fc;
+  --color-gelo-borda: #d3e3f5;
+  --color-gelo-foco: #038cf8;
+  /* Verde do WhatsApp escurecido: #25D366 com texto branco dá só 1,98:1; este dá 5,02:1. */
+  --color-whats: #15803d;
+  --color-whats-escuro: #116a32;
+  /* Só para os placeholders [PREENCHER]; somem antes do lançamento. */
+  --color-preencher-fundo: #fff6e5;
+  --color-preencher-borda: #d9a441;
+  --color-preencher-texto: #7a4b00;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), "Arial Black", system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 88px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-texto);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gelo-foco);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .conteudo {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (width >= 640px) {
+    .conteudo {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 1024px) {
+    .conteudo {
+      padding-inline: 2rem;
+    }
+  }
+
+  .titulo-secao {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-tinta);
+    text-wrap: balance;
+  }
+  @media (width >= 768px) {
+    .titulo-secao {
+      font-size: 2.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.1;
+    text-align: center;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .btn-whats {
+    background: var(--color-whats);
+    color: #fff;
+  }
+  .btn-whats:hover {
+    background: var(--color-whats-escuro);
+  }
+  .btn-contorno {
+    border: 2px solid var(--color-azul);
+    color: var(--color-azul);
+    background: #fff;
+  }
+  .btn-contorno:hover {
+    background: var(--color-azul);
+    color: #fff;
+  }
+  .btn-seta {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    border: 2px solid var(--color-linha);
+    color: var(--color-tinta);
+    background: #fff;
+  }
+  .btn-seta:hover {
+    border-color: var(--color-azul);
+    color: var(--color-azul);
+  }
+
+  /* Anel do selo: branco + contorno navy, sem desfoque. */
+  .selo-anel {
+    box-shadow:
+      0 0 0 5px #fff,
+      0 0 0 8px var(--color-navy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
