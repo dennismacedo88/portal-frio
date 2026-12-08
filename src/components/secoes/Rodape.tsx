@@ -9,7 +9,7 @@ export function Rodape() {
   const tituloColuna = "font-display text-[18px] font-extrabold text-white";
 
   return (
-    <footer className="bg-navy pb-28 pt-14 text-[16px] text-white/85">
+    <footer className="grao relative isolate -mt-10 overflow-hidden rounded-t-[2.25rem] bg-navy pb-28 pt-24 text-[16px] text-white/85 md:-mt-16 md:rounded-t-[4rem] md:pt-32">
       {/* pb-28: espaço para o botão flutuante não cobrir a última linha em nenhuma largura. */}
       <div className="conteudo grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="flex items-start gap-4">
@@ -17,7 +17,7 @@ export function Rodape() {
           <div>
             <p className="font-display text-[26px] font-extrabold leading-none text-white">PortalFrio</p>
             <p className="mt-1 text-[16px]">Refrigeração</p>
-            <p className="mt-3 font-display text-[16px] font-extrabold text-azul-claro">Qualidade e Rapidez</p>
+            <p className="acento mt-3 text-[22px] text-azul-claro">Qualidade e Rapidez</p>
           </div>
         </div>
 
@@ -66,6 +66,12 @@ export function Rodape() {
       </div>
 
       <div className="conteudo mt-12">
+        <p
+          aria-hidden="true"
+          className="texto-contorno mb-6 select-none whitespace-nowrap text-center font-display text-[17vw] font-black leading-[0.85] tracking-tighter [font-stretch:120%]"
+        >
+          PortalFrio
+        </p>
         <p className="border-t border-white/15 pt-6 text-[15px] text-white/75">
           PortalFrio Refrigeração · {UNIDADES.map((u) => u.cidade).join(" e ")}, PI
         </p>

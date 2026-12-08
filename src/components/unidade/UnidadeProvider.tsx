@@ -103,7 +103,7 @@ export function UnidadeProvider({ children }: { children: React.ReactNode }) {
         onClick={(e) => {
           if (e.target === e.currentTarget) fechar();
         }}
-        className="m-auto w-[min(92vw,480px)] max-w-none rounded-2xl border-2 border-navy bg-white p-0 text-tinta backdrop:bg-white/85 max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
+        className="m-auto w-[min(92vw,480px)] max-w-none rounded-[2rem] bg-white p-0 text-tinta shadow-[0_60px_120px_-30px_rgb(2_10_27/0.8)] max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
       >
         <div className="flex flex-col gap-6 p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
@@ -131,11 +131,11 @@ export function UnidadeProvider({ children }: { children: React.ReactNode }) {
                     <span className="font-display text-2xl font-extrabold">{u.cidade}</span>
                     <span className="text-[16px] text-texto">WhatsApp {formatarTelefone(u.whatsapp)}</span>
                   </span>
-                  <IconeSeta className="size-6 shrink-0 text-azul" />
+                  <IconeSeta className="size-6 shrink-0 text-azul transition-transform duration-300 group-hover:translate-x-1" />
                 </>
               );
               const classe =
-                "flex w-full items-center justify-between gap-4 rounded-xl border-2 border-linha p-5 transition-colors hover:border-azul hover:bg-gelo";
+                "group flex w-full items-center justify-between gap-4 rounded-2xl border-2 border-linha p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-azul hover:bg-gelo hover:shadow-[0_18px_30px_-20px_rgb(1_93_192/0.6)]";
               if (!mensagem) {
                 return (
                   <li key={u.id}>

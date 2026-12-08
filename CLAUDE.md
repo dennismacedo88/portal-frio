@@ -8,7 +8,7 @@ Unidades em Parnaíba-PI e Teresina-PI.
 ## Stack (versões reais do package.json — conferir antes de usar qualquer API)
 - Next.js 16.4.2 (App Router, `src/`, `cacheComponents: true` no next.config.ts) — ler `node_modules/next/dist/docs/` antes de usar APIs
 - React 19.3.0, TypeScript 5.9, Tailwind CSS 4 (via `@tailwindcss/turbopack`), ESLint 9
-- Framer Motion: aprovado na stack, mas NÃO instalado (não foi necessário)
+- `motion` (Framer Motion) instalado e aprovado; importar de `motion/react` apenas em Client Components
 - Mobile-first. Deploy na Vercel.
 
 ## Regras anti-erro (valem o projeto inteiro)
@@ -39,23 +39,15 @@ Unidades em Parnaíba-PI e Teresina-PI.
 - Endereços: NÃO exibir no site (decisão do dono). Nem na tela, nem em config, nem em dados estruturados. Só cidade/UF (Parnaíba-PI, Teresina-PI) e telefone.
 - Horário (confirmado, igual nas duas unidades): **"Seg a Sáb, das 8h às 18h"**. Fonte única: `HORARIO_ATENDIMENTO` em `src/config/unidades.ts`. Para dados estruturados: `HORARIO_SCHEMA` = `Mo-Sa 08:00-18:00` (openingHours, Monday–Saturday 08:00–18:00). Não escrever nada sobre domingo ou feriados.
 
-## REGRA PERMANENTE: FUNDO BRANCO
-- O corpo do site e todas as seções têm fundo BRANCO `#FFFFFF`.
-- Únicas exceções: a barra de menu e o rodapé, em azul-marinho (`navy` #051D4A). Nenhuma outra seção escura.
-- Sem gradientes e sem glow. Cor entra por tipografia, botões, selos e blocos pequenos (ex.: caixa clara da calculadora).
-- Overlay do modal é claro (branco translúcido).
-
-## Direção visual aprovada: "Vitrine limpa, estilo loja"
-(Direções A, B, C e D foram descartadas. Central Ar serve só de referência de ORGANIZAÇÃO; nada de copiar logo, texto, cores, ícones ou fotos.)
-- Organizado, legível, informativo, profissional. Personalidade só pelo mascote e pelo azul da marca.
-- Proibido: estilo adesivo/risograph, elementos rotacionados, tipografia experimental, fonte mono, eyebrow em caixa alta acima de título, título em duas cores, gradiente, glow, glassmorphism, copy genérica ("soluções", "excelência", "inovação").
-- Escala: container `.conteudo` max-width 1200px centralizado. Texto base 16–17px, mínimo 14px. Títulos de seção 32–40px (`.titulo-secao`). H1 40px (celular) a 56px (desktop). Escala de espaçamento de 8px.
-- Tipografia: Archivo (títulos, `font-display`) + Figtree (texto, `font-sans`), via next/font.
-- Cores: azul `#015DC0` principal; navy só em menu/rodapé/contornos; vermelho `#C5010A` só em acentos pequenos (selo "Qualidade e Rapidez", etiqueta "2 ambientes").
-- Botões de WhatsApp: verde `#15803D` (o verde oficial `#25D366` com texto branco dá 1,98:1 e reprova). Demais ações: azul.
-- Fotos de produto: cópias em `public/images/produtos/` já recortadas e reenquadradas em 4:3 (800×600); exibidas em caixa 4:3 com `object-contain`.
-- Slots para fotos REAIS com `[PREENCHER: foto de ...]`. Proibido banco de imagens ou imagem gerada.
-- Copy direta, frases curtas, sem inventar números, depoimentos ou anos.
+## Direção visual vigente: "Frio em camadas" (substitui "fundo branco / vitrine limpa", por decisão do dono em 08/12/2026)
+- Seções alternam entre claro e escuro com cantos bem arredondados que se sobrepõem: hero noite (`noite` #040f26), faixa de marcas branca, serviços com TEMA que muda por serviço, aparelhos em gelo, calculadora escura, unidades branca, rodapé navy.
+- Profundidade: luzes azuis desfocadas que "respiram", malha fina de geada (`.malha`), grão sutil (`.grao`), palavra gigante em contorno ("FRIO", "PortalFrio"), pontos de geada flutuando. Tudo decorativo, `aria-hidden`.
+- Movimento (lib `motion`, aprovada pelo dono): entrada por palavra no H1, parallax de mouse em camadas no hero (`Camada`), parallax de rolagem, cartões flutuantes, troca de tema por serviço (fundo, texto e ilustração mudam juntos), cartões de aparelho que inclinam com brilho, número da calculadora que rola e medidor com marcador em mola, `Reveal` ao rolar. `MotionConfig reducedMotion="user"` + regra CSS de reduced-motion: quem prefere menos movimento não vê deslocamentos.
+- Tipografia: Archivo com eixo de largura (títulos em `font-stretch` 112–120%) + Figtree (texto) + Instrument Serif itálica SÓ para o acento de uma palavra por título (classe `.acento`).
+- Cores: azul `#015DC0`/`#017CEB`/`#59A8F7` sobre navy/noite; vermelho `#C5010A` só em acentos pontuais (selo, etiqueta); botões de WhatsApp verde `#15803D` (contraste). Temas de serviço em `Servicos.tsx` (`TEMAS`).
+- Continua proibido: copy genérica ("soluções", "excelência", "inovação"), inventar dados, banco de imagens, endereço, parceira Central Ar. Nada de gradiente roxo nem cards todos iguais sem hierarquia.
+- Performance: animar só `transform`/`opacity`/`filter` leve; nada de parallax pesado no toque (o mouse só ativa com `pointerType === "mouse"`).
+- Componentes: `src/components/motion/Movimento.tsx` (MotionConfig, `Reveal`, easing `SUAVE`), `src/components/secoes/*` (uma seção por arquivo).
 
 ## Estrutura da página (ordem)
 1. Menu navy: link para o topo com mascote em selo redondo pequeno (40–44px) + "PortalFrio" e "Refrigeração" embaixo (nome nunca encolhe nem é coberto). Abaixo de 768px: só selo + nome + hambúrguer (44px); o botão "Chamar no WhatsApp" fica no topo do menu aberto. A partir de 768px: botão WhatsApp no header. A partir de 1024px: âncoras (Aparelhos, Serviços, Calculadora de BTUs, Unidades).
@@ -121,7 +113,7 @@ Card mostra APENAS: imagem, nome = marca, capacidade "9.000 a 24.000 BTUs", link
 
 - Dados em `src/data/produtos.ts`: `{ id, marca, imagem, btuMin, btuMax, etiqueta? }`.
 - Formatação "9.000 a 24.000 BTUs" por função utilitária. Nenhum texto de BTU digitado em componente.
-- Fotos têm fundo branco: exibir em painéis claros (ou blend adequado), nunca "caixa branca" solta em seção escura.
+- Fotos têm fundo branco: exibir sempre em cartões claros, nunca soltas em seção escura.
 
 ## Fluxo "Ver mais" → WhatsApp
 - "Ver mais" em TODOS os cards; o card inteiro também é clicável. NÃO leva ao site de parceira.

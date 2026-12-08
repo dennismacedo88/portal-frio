@@ -61,20 +61,20 @@ export function WidgetFlutuante() {
     <aside
       ref={ref}
       aria-label="Ajuda pelo WhatsApp"
-      className={`group fixed bottom-4 right-4 z-30 flex items-center gap-3 transition-opacity duration-200 sm:bottom-6 sm:right-6 ${
-        visivel ? "opacity-100" : "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
+      className={`group fixed bottom-4 right-4 z-30 flex items-center gap-3 transition-[opacity,transform] duration-500 sm:bottom-6 sm:right-6 ${
+        visivel ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
       }`}
     >
       <p
         aria-hidden="true"
-        className="pointer-events-none rounded-lg border-2 border-navy bg-white px-4 py-2 text-[15px] font-semibold leading-tight text-tinta opacity-0 transition-opacity group-has-[:focus-visible]:opacity-100 lg:group-hover:opacity-100"
+        className="pointer-events-none translate-x-3 rounded-full bg-white px-5 py-3 text-[15px] font-semibold leading-tight text-tinta opacity-0 shadow-[0_18px_40px_-14px_rgb(2_10_27/0.6)] transition-[opacity,transform] duration-300 group-has-[:focus-visible]:translate-x-0 group-has-[:focus-visible]:opacity-100 lg:group-hover:translate-x-0 lg:group-hover:opacity-100"
       >
         Em dúvida? Fale com um especialista
       </p>
       <WhatsAppAction
         mensagem={{ tipo: "geral" }}
         aria-label="Falar com um especialista no WhatsApp"
-        className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-white bg-whats text-white outline-2 outline-navy hover:bg-whats-escuro"
+        className="pulsar relative isolate grid size-16 shrink-0 place-items-center rounded-full border-2 border-white bg-whats text-white shadow-[0_18px_40px_-10px_rgb(21_128_61/0.8)] transition-transform duration-300 hover:scale-110 hover:bg-whats-escuro"
       >
         <IconeConversa className="size-7" />
       </WhatsAppAction>
