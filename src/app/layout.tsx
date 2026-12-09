@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Figtree, Instrument_Serif } from "next/font/google";
+import { Archivo, Figtree } from "next/font/google";
 import { Movimento } from "@/components/motion/Movimento";
 import { UnidadeProvider } from "@/components/unidade/UnidadeProvider";
 import { DESCRICAO, IMAGEM_OG, NOME_MARCA, SITE_URL, TITULO } from "@/config/site";
@@ -15,14 +15,6 @@ const archivo = Archivo({
 const figtree = Figtree({
   variable: "--font-figtree",
   subsets: ["latin"],
-});
-
-// Serifa itálica só para o acento de uma palavra por título.
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -49,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${figtree.variable} ${instrument.variable} antialiased`}>
+    <html lang="pt-BR" className={`${archivo.variable} ${figtree.variable} antialiased`}>
       <body className="bg-white font-sans text-[16px] leading-relaxed md:text-[17px]">
         <Movimento>
           <UnidadeProvider>{children}</UnidadeProvider>

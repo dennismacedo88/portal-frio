@@ -28,7 +28,7 @@ function NumeroAnimado({ valor }: { valor: number }) {
   const mv = useMotionValue(valor);
   const texto = useTransform(mv, (v) => formatarNumero(v));
   useEffect(() => {
-    const controle = animate(mv, valor, { duration: 0.8, ease: SUAVE });
+    const controle = animate(mv, valor, { duration: 0.6, ease: SUAVE });
     return () => controle.stop();
   }, [mv, valor]);
   return <motion.span>{texto}</motion.span>;
@@ -56,43 +56,30 @@ export function Calculadora() {
     : null;
 
   const campo =
-    "mt-2 h-13 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-4 text-[17px] text-white transition-colors placeholder:text-white/40 focus:border-azul-claro focus:bg-white/10 focus:outline-none";
+    "mt-2 h-13 w-full rounded-2xl border-2 border-linha bg-white px-4 text-[17px] text-tinta transition-colors placeholder:text-suave focus:border-azul focus:outline-none";
 
   return (
-    <section
-      id="calculadora"
-      aria-labelledby="calc-titulo"
-      className="grao relative isolate overflow-hidden rounded-[2.25rem] bg-noite py-20 text-white md:rounded-[4rem] md:py-28"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="malha absolute inset-0" />
-        <div className="respirar absolute -right-24 top-10 size-[30rem] rounded-full bg-azul/50 blur-[120px]" />
-        <div
-          className="respirar absolute -left-24 bottom-0 size-[26rem] rounded-full bg-gelo-azul/25 blur-[120px]"
-          style={{ animationDelay: "-5s" }}
-        />
-      </div>
-
+    <section id="calculadora" aria-labelledby="calc-titulo" className="bg-gelo py-20 md:py-28">
       <div className="conteudo grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal>
-          <h2 id="calc-titulo" className="titulo-secao">
-            Quantos <span className="acento text-azul-claro">BTUs</span> o seu ambiente pede?
+          <h2 id="calc-titulo" className="titulo-secao text-tinta">
+            Quantos <span className="text-azul">BTUs</span> o seu ambiente pede?
           </h2>
-          <p className="mt-6 max-w-[32rem] text-lg text-white/80">
+          <p className="mt-6 max-w-[32rem] text-lg text-texto">
             Uma conta rápida para ter ideia da capacidade do aparelho. É só uma estimativa: a visita técnica confirma o
             modelo certo para o seu ambiente.
           </p>
-          <p className="mt-6 max-w-[32rem] text-[15px] text-white/65">
+          <p className="mt-6 max-w-[32rem] text-[15px] text-suave">
             Como calculamos: {formatarNumero(BTU_POR_M2)} BTUs por m² ({formatarNumero(BTU_POR_M2_COM_SOL)} se bate sol à
             tarde), mais {formatarNumero(BTU_POR_PESSOA_EXTRA)} por pessoa além da primeira e{" "}
             {formatarNumero(BTU_POR_ELETRONICO)} por eletrônico ligado.
           </p>
         </Reveal>
 
-        <Reveal delay={0.12}>
-          <div className="rounded-[2rem] border border-white/15 bg-white/[0.05] p-6 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.8)] backdrop-blur-sm sm:p-8">
+        <Reveal delay={0.1}>
+          <div className="rounded-[2rem] border border-gelo-borda bg-white p-6 sm:p-8">
             <form className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()} noValidate>
-              <label className="text-[16px] font-semibold sm:col-span-2" htmlFor={`${id}-area`}>
+              <label className="text-[16px] font-semibold text-tinta sm:col-span-2" htmlFor={`${id}-area`}>
                 Tamanho do ambiente (m²)
                 <input
                   id={`${id}-area`}
@@ -103,12 +90,12 @@ export function Calculadora() {
                   aria-describedby={`${id}-area-ajuda`}
                   className={campo}
                 />
-                <span id={`${id}-area-ajuda`} className="mt-1 block text-[14px] font-normal text-white/65">
+                <span id={`${id}-area-ajuda`} className="mt-1 block text-[14px] font-normal text-suave">
                   Largura × comprimento. Ex.: 3 m × 4 m = 12 m².
                 </span>
               </label>
 
-              <label className="text-[16px] font-semibold" htmlFor={`${id}-pessoas`}>
+              <label className="text-[16px] font-semibold text-tinta" htmlFor={`${id}-pessoas`}>
                 Pessoas no ambiente
                 <input
                   id={`${id}-pessoas`}
@@ -122,7 +109,7 @@ export function Calculadora() {
                 />
               </label>
 
-              <label className="text-[16px] font-semibold" htmlFor={`${id}-eletronicos`}>
+              <label className="text-[16px] font-semibold text-tinta" htmlFor={`${id}-eletronicos`}>
                 Eletrônicos ligados
                 <input
                   id={`${id}-eletronicos`}
@@ -135,13 +122,13 @@ export function Calculadora() {
                   aria-describedby={`${id}-ele-ajuda`}
                   className={campo}
                 />
-                <span id={`${id}-ele-ajuda`} className="mt-1 block text-[14px] font-normal text-white/65">
+                <span id={`${id}-ele-ajuda`} className="mt-1 block text-[14px] font-normal text-suave">
                   TV, computador, geladeira.
                 </span>
               </label>
 
               <fieldset className="sm:col-span-2">
-                <legend className="text-[16px] font-semibold">Bate sol à tarde?</legend>
+                <legend className="text-[16px] font-semibold text-tinta">Bate sol à tarde?</legend>
                 <div className="relative mt-2 grid grid-cols-2 gap-3">
                   {[
                     { v: false, r: "Não" },
@@ -149,16 +136,16 @@ export function Calculadora() {
                   ].map((o) => (
                     <label
                       key={o.r}
-                      className={`relative flex h-13 cursor-pointer items-center justify-center rounded-2xl border-2 text-[17px] font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gelo-foco ${
-                        sol === o.v ? "border-transparent text-navy" : "border-white/15 text-white/85 hover:border-white/40"
+                      className={`relative flex h-13 cursor-pointer items-center justify-center rounded-2xl border-2 text-[17px] font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-azul ${
+                        sol === o.v ? "border-transparent text-white" : "border-linha text-texto hover:border-azul"
                       }`}
                     >
                       {sol === o.v && (
                         <motion.span
                           layoutId="sol-fundo"
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-[0.85rem] bg-white"
-                          transition={{ duration: 0.45, ease: SUAVE }}
+                          className="absolute inset-0 rounded-[0.85rem] bg-azul"
+                          transition={{ duration: 0.35, ease: SUAVE }}
                         />
                       )}
                       <input
@@ -175,11 +162,13 @@ export function Calculadora() {
               </fieldset>
             </form>
 
-            <div className="mt-6 rounded-[1.5rem] bg-white p-5 text-tinta sm:p-7" aria-live="polite">
+            <div className="mt-6 rounded-[1.5rem] bg-gelo p-5 sm:p-7" aria-live="polite">
               {!resultado ? (
-                <p className="text-[17px] font-semibold text-vermelho">
-                  Confira os campos: área entre {AREA_MIN} e {AREA_MAX} m², pelo menos 1 pessoa.
-                </p>
+                <div className="rounded-xl border-2 border-azul/30 bg-white px-4 py-3">
+                  <p className="text-[16px] font-semibold text-tinta">
+                    Confira os campos: área entre {AREA_MIN} e {AREA_MAX} m², pelo menos 1 pessoa.
+                  </p>
+                </div>
               ) : (
                 <>
                   {resultado.recomendado !== null ? (
@@ -194,7 +183,7 @@ export function Calculadora() {
                     </>
                   ) : (
                     <>
-                      <p className="font-display text-[28px] font-extrabold leading-tight">
+                      <p className="font-display text-[28px] font-extrabold leading-tight text-tinta">
                         Acima de {formatarBtu(CAPACIDADE_MAXIMA)}
                       </p>
                       <p className="mt-2 text-[16px] text-texto">
@@ -206,16 +195,16 @@ export function Calculadora() {
 
                   {/* Medidor: o marcador desliza até a estimativa; as paradas são as capacidades. */}
                   <div className="mt-6" aria-hidden="true">
-                    <div className="relative h-3 rounded-full bg-gradient-to-r from-azul-claro via-azul to-navy">
+                    <div className="relative h-3 rounded-full bg-gelo-borda">
                       {CAPACIDADES.map((c) => (
                         <span
                           key={c}
-                          className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
+                          className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-1 ring-azul/40"
                           style={{ left: `${pct(c)}%` }}
                         />
                       ))}
                       <motion.span
-                        className="absolute top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-white bg-vermelho shadow-[0_6px_16px_rgb(2_10_27/0.45)]"
+                        className="absolute top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-white bg-azul shadow-[0_6px_16px_rgb(1_93_192/0.4)]"
                         animate={{ left: `${pct(resultado.estimado)}%` }}
                         transition={{ type: "spring", stiffness: 120, damping: 16 }}
                       />

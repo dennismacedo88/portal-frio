@@ -6,10 +6,10 @@ export function Marcas() {
     <ul className="flex shrink-0 items-center" aria-hidden={oculto || undefined}>
       {MARCAS.map((m) => (
         <li key={m} className="flex items-center">
-          <span className="px-8 font-display text-[44px] font-extrabold uppercase tracking-tight text-navy [font-stretch:120%] md:px-12 md:text-[72px]">
+          <span className="px-8 font-display text-[44px] font-extrabold uppercase tracking-tight text-tinta [font-stretch:120%] md:px-12 md:text-[72px]">
             {m}
           </span>
-          <span aria-hidden="true" className="acento text-[44px] text-azul md:text-[72px]">
+          <span aria-hidden="true" className="text-[44px] text-azul md:text-[72px]">
             ✻
           </span>
         </li>

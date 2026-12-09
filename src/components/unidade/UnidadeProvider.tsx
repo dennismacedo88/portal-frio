@@ -117,7 +117,7 @@ export function UnidadeProvider({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={fechar}
               aria-label="Fechar"
-              className="grid size-11 shrink-0 place-items-center rounded-lg border border-linha text-tinta hover:border-navy"
+              className="grid size-11 shrink-0 place-items-center rounded-lg border border-linha text-tinta hover:border-azul"
             >
               <IconeFechar className="size-5" />
             </button>

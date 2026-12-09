@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { motion } from "motion/react";
 import { FAIXA_VITRINE, PRODUTOS, type Produto } from "@/data/produtos";
 import { formatarFaixaBtu } from "@/lib/btu";
 import { WhatsAppAction } from "@/components/WhatsAppAction";
@@ -10,43 +10,16 @@ import { UnidadeChip } from "@/components/unidade/UnidadeChip";
 import { IconeChevron, IconeSeta } from "@/components/Icones";
 import { Reveal, SUAVE } from "@/components/motion/Movimento";
 
-/** Cartão que inclina para o lado do mouse e acende um brilho onde o ponteiro está. */
 function CartaoAparelho({ p, indice }: { p: Produto; indice: number }) {
-  const rx = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
-  const bx = useMotionValue(50);
-  const by = useMotionValue(30);
-  const brilho = useMotionTemplate`radial-gradient(260px circle at ${bx}% ${by}%, rgb(255 255 255 / 0.9), transparent 70%)`;
-
   return (
     <motion.article
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, ease: SUAVE, delay: Math.min(indice, 3) * 0.08 }}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onPointerMove={(e) => {
-        if (e.pointerType !== "mouse") return;
-        const r = e.currentTarget.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        ry.set((px - 0.5) * 10);
-        rx.set((0.5 - py) * 10);
-        bx.set(px * 100);
-        by.set(py * 100);
-      }}
-      onPointerLeave={() => {
-        rx.set(0);
-        ry.set(0);
-      }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_60px_-34px_rgb(5_29_74/0.55)] ring-1 ring-gelo-borda transition-shadow duration-500 hover:shadow-[0_50px_80px_-34px_rgb(1_93_192/0.55)]"
+      transition={{ duration: 0.6, ease: SUAVE, delay: Math.min(indice, 3) * 0.06 }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-gelo-borda transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgb(5_29_74/0.35)]"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-white to-gelo">
-        <motion.div
-          aria-hidden="true"
-          style={{ background: brilho }}
-          className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-soft-light transition-opacity duration-300 group-hover:opacity-100"
-        />
+      <div className="relative aspect-[4/3] overflow-hidden bg-gelo">
         <Image
           src={p.imagem}
           alt={p.alt}
@@ -58,7 +31,7 @@ function CartaoAparelho({ p, indice }: { p: Produto; indice: number }) {
           {String(indice + 1).padStart(2, "0")}
         </span>
         {p.etiqueta && (
-          <span className="absolute right-3 top-3 rounded-full bg-vermelho px-3 py-1 text-[13px] font-bold text-white">
+          <span className="absolute right-3 top-3 rounded-full bg-azul px-3 py-1 text-[13px] font-bold text-white">
             {p.etiqueta}
           </span>
         )}
@@ -67,7 +40,7 @@ function CartaoAparelho({ p, indice }: { p: Produto; indice: number }) {
         <h3 className="font-display text-[28px] font-extrabold leading-none tracking-tight text-tinta [font-stretch:112%]">
           {p.marca}
         </h3>
-        <ul className="mt-4 flex flex-wrap gap-2 text-[14px] font-semibold text-navy">
+        <ul className="mt-4 flex flex-wrap gap-2 text-[14px] font-semibold text-tinta">
           <li className="rounded-full bg-gelo px-3 py-1.5">{p.tipo}</li>
           <li className="rounded-full bg-gelo px-3 py-1.5">{formatarFaixaBtu(p.btuMin, p.btuMax)}</li>
         </ul>
@@ -99,13 +72,13 @@ export function Aparelhos() {
     <section
       id="aparelhos"
       aria-labelledby="aparelhos-titulo"
-      className="relative overflow-hidden bg-gradient-to-b from-gelo via-white to-gelo py-20 md:py-28"
+      className="relative bg-white py-20 md:py-28"
     >
       <div className="conteudo">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Reveal className="max-w-[46rem]">
             <h2 id="aparelhos-titulo" className="titulo-secao text-tinta">
-              Aparelhos para cada <span className="acento text-azul">ambiente</span>
+              Aparelhos para cada <span className="text-azul">ambiente</span>
             </h2>
             <p className="mt-5 max-w-[38rem] text-lg text-texto">
               Split e bi-split de {formatarFaixaBtu(FAIXA_VITRINE.min, FAIXA_VITRINE.max)}. Toque em “Ver mais”, escolha a
