@@ -1,19 +1,16 @@
 @import "tailwindcss";
 
-/* Paleta medida na logo (ver CLAUDE.md). Fundo do site: sempre branco. */
+/* Design system "clean" (ver CLAUDE.md). Fundo branco, uma única cor de marca (azul),
+   navy só no rodapé. Paleta medida na logo, reduzida ao essencial. */
 @theme {
-  --color-tinta: #020a1b;
   --color-navy: #051d4a;
+  --color-tinta: #020a1b;
   --color-azul: #015dc0;
-  --color-azul-escuro: #014ca8;
-  --color-azul-claro: #59a8f7;
-  --color-vermelho: #c5010a;
   --color-texto: #33425a;
   --color-suave: #55657c;
   --color-linha: #dce4ee;
   --color-gelo: #eef5fc;
   --color-gelo-borda: #d3e3f5;
-  --color-gelo-foco: #038cf8;
   /* Verde do WhatsApp escurecido: #25D366 com texto branco dá só 1,98:1; este dá 5,02:1. */
   --color-whats: #15803d;
   --color-whats-escuro: #116a32;
@@ -31,69 +28,76 @@
 html {
   scroll-padding-top: 88px;
   scroll-behavior: smooth;
+  background: #ffffff;
 }
 
 body {
   background: #ffffff;
   color: var(--color-texto);
+  overflow-x: clip;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-gelo-foco);
+  outline: 3px solid var(--color-azul);
   outline-offset: 3px;
 }
 
 @layer components {
   .conteudo {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1280px;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
   @media (width >= 640px) {
-    .conteudo {
-      padding-inline: 1.5rem;
-    }
-  }
-  @media (width >= 1024px) {
     .conteudo {
       padding-inline: 2rem;
     }
   }
-
-  .titulo-secao {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 2rem;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    color: var(--color-tinta);
-    text-wrap: balance;
-  }
-  @media (width >= 768px) {
-    .titulo-secao {
-      font-size: 2.5rem;
+  @media (width >= 1024px) {
+    .conteudo {
+      padding-inline: 2.5rem;
     }
   }
 
+  /* Título de seção: Archivo expandida. */
+  .titulo-secao {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.5rem;
+    gap: 0.6rem;
+    border-radius: 999px;
     font-weight: 700;
     font-size: 1rem;
     line-height: 1.1;
     text-align: center;
     transition:
-      background-color 0.15s ease,
-      color 0.15s ease,
-      border-color 0.15s ease;
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
   }
   .btn-whats {
     background: var(--color-whats);
     color: #fff;
+    box-shadow: 0 10px 28px -10px rgb(21 128 61 / 0.5);
   }
   .btn-whats:hover {
     background: var(--color-whats-escuro);
@@ -101,7 +105,7 @@ body {
   .btn-contorno {
     border: 2px solid var(--color-azul);
     color: var(--color-azul);
-    background: #fff;
+    background: transparent;
   }
   .btn-contorno:hover {
     background: var(--color-azul);
@@ -110,23 +114,94 @@ body {
   .btn-seta {
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.5rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 999px;
     border: 2px solid var(--color-linha);
     color: var(--color-tinta);
     background: #fff;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
   }
   .btn-seta:hover {
     border-color: var(--color-azul);
-    color: var(--color-azul);
+    background: var(--color-azul);
+    color: #fff;
   }
 
-  /* Anel do selo: branco + contorno navy, sem desfoque. */
+  /* Anel do selo do mascote: branco + contorno navy. */
   .selo-anel {
     box-shadow:
-      0 0 0 5px #fff,
-      0 0 0 8px var(--color-navy);
+      0 0 0 4px #fff,
+      0 0 0 7px var(--color-navy),
+      0 18px 40px -12px rgb(2 10 27 / 0.45);
+  }
+}
+
+/* Faixa de marcas: rolagem contínua em CSS puro (sem JS). */
+@keyframes faixa {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.faixa-trilho {
+  animation: faixa 38s linear infinite;
+  width: max-content;
+}
+.faixa:hover .faixa-trilho {
+  animation-play-state: paused;
+}
+
+/* Aviso discreto por trás do botão flutuante do WhatsApp. */
+@keyframes pulsar {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.pulsar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-whats);
+  animation: pulsar 2.4s ease-out infinite;
+  z-index: -1;
+}
+
+/* Modal de unidade: entra de baixo, fundo escurece. */
+dialog[open] {
+  animation: modal-entra 0.3s ease-out;
+}
+dialog::backdrop {
+  background: rgb(2 10 27 / 0.55);
+  animation: modal-fundo 0.3s ease;
+}
+@keyframes modal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes modal-fundo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -139,5 +214,9 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .faixa-trilho {
+    animation: none;
   }
 }

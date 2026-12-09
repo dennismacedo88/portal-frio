@@ -5,7 +5,6 @@ const NAVY = "#051D4A";
 const AZUL = "#015DC0";
 const CLARO = "#59A8F7";
 const PRATA = "#BDBEC0";
-const VERMELHO = "#C5010A";
 
 const traco = { stroke: NAVY, strokeWidth: 3, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
@@ -27,7 +26,7 @@ export function IlustracaoServico({ id, className }: { id: ServicoId; className?
         <>
           <circle cx="40" cy="38" r="28" fill="#fff" {...traco} />
           <path d="M22 44a20 20 0 0 1 36 0" fill="none" stroke={CLARO} strokeWidth="6" strokeLinecap="round" />
-          <path d="M40 40l12-14" {...traco} stroke={VERMELHO} strokeWidth="4" />
+          <path d="M40 40l12-14" {...traco} stroke={AZUL} strokeWidth="4" />
           <circle cx="40" cy="40" r="4" fill={NAVY} />
           <rect x="76" y="20" width="16" height="44" rx="5" fill={AZUL} {...traco} />
           <rect x="98" y="30" width="16" height="34" rx="5" fill={CLARO} {...traco} />
@@ -47,7 +46,7 @@ export function IlustracaoServico({ id, className }: { id: ServicoId; className?
       {id === "pmoc" && (
         <>
           <rect x="24" y="8" width="56" height="60" rx="6" fill="#fff" {...traco} />
-          <rect x="40" y="3" width="24" height="12" rx="4" fill={VERMELHO} {...traco} />
+          <rect x="40" y="3" width="24" height="12" rx="4" fill={AZUL} {...traco} />
           <path d="M34 28l4 4 7-8M34 44l4 4 7-8" fill="none" {...traco} stroke={AZUL} strokeWidth={3.5} />
           <path d="M52 30h18M52 46h18M34 58h36" fill="none" {...traco} />
           <circle cx="100" cy="46" r="14" fill={CLARO} {...traco} />

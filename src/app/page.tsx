@@ -16,9 +16,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Marcas />
         <Servicos />
         <Aparelhos />
-        <Marcas />
         <Calculadora />
         <Unidades />
       </main>

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Archivo, Figtree } from "next/font/google";
+import { Movimento } from "@/components/motion/Movimento";
 import { UnidadeProvider } from "@/components/unidade/UnidadeProvider";
 import { DESCRICAO, IMAGEM_OG, NOME_MARCA, SITE_URL, TITULO } from "@/config/site";
 import "./globals.css";
 
+// Archivo com eixo de largura (wdth): títulos expandidos têm presença editorial.
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const figtree = Figtree({
@@ -40,7 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${archivo.variable} ${figtree.variable} antialiased`}>
       <body className="bg-white font-sans text-[16px] leading-relaxed md:text-[17px]">
-        <UnidadeProvider>{children}</UnidadeProvider>
+        <Movimento>
+          <UnidadeProvider>{children}</UnidadeProvider>
+        </Movimento>
       </body>
     </html>
   );
